@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - StudentSmart</title>
+    <link rel="icon" href="https://i.ibb.co/1YBpx2KS/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --accent: #FD79A8;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--light);
+        color: var(--dark);
+    }
+
+    .navbar {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        padding: 1rem 0;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .logo-box {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .brand-name {
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .hero-section {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 4rem 0 8rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50px;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin-top: -6rem;
+        position: relative;
+        z-index: 10;
+        padding: 2.5rem;
+    }
+
+    .profile-header {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid var(--light);
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        object-fit: cover;
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .btn-primary-custom {
+        padding: 0.75rem 2rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-primary-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(108, 92, 231, 0.3);
+    }
+
+    .btn-secondary-custom {
+        padding: 0.75rem 1.5rem;
+        background: white;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary-custom:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #6b7280;
+    }
+
+    .contact-item i {
+        color: var(--primary);
+        width: 20px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .social-link:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .content-section {
+        margin-bottom: 3rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .section-title i {
+        color: var(--primary);
+    }
+
+    .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .skill-badge {
+        padding: 0.625rem 1.25rem;
+        background: rgba(108, 92, 231, 0.1);
+        color: var(--primary);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .experience-item,
+    .project-item {
+        padding: 1.5rem;
+        background: var(--light);
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 0.75rem;
+    }
+
+    .item-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .item-company {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .item-duration {
+        color: #6b7280;
+        font-size: 0.875rem;
+    }
+
+    .item-description {
+        color: #6b7280;
+        line-height: 1.6;
+        margin-top: 0.75rem;
+    }
+
+    .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .tech-tag {
+        padding: 0.375rem 0.875rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--dark);
+    }
+
+    .certification-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .cert-card {
+        padding: 1.5rem;
+        background: var(--light);
+        border-radius: 15px;
+        border: 2px solid #e5e7eb;
+        transition: all 0.3s;
+    }
+
+    .cert-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .cert-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .education-card {
+        padding: 2rem;
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.05), rgba(253, 121, 168, 0.05));
+        border-radius: 15px;
+        border: 2px solid rgba(108, 92, 231, 0.2);
+    }
+
+    .education-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .education-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.75rem;
+    }
+
+    .cgpa-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: white;
+        border-radius: 50px;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .profile-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .btn-primary-custom,
+        .btn-secondary-custom {
+            width: 100%;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-box">
+                    <i class="fas fa-graduation-cap" style="color: white;"></i>
+                </div>
+                <span class="brand-name">StudentSmart</span>
+            </div>
+        </div>
+    </nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="verified-badge">
+                <i class="fas fa-check-circle"></i>
+                <span>Verified Student Profile</span>
+            </div>
+            <h1 class="hero-title" id="studentName">Loading...</h1>
+            <p class="hero-subtitle" id="studentRole">Loading...</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="experience">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="projects">0</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="rating">5.0</span>
+                    <span class="stat-label">Rating</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Profile" class="profile-avatar" id="profileAvatar">
+            
+            <div class="profile-info">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="location">Loading...</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="email">Loading...</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="phone">Loading...</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="availability">Loading...</span>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" id="linkedinLink" target="_blank" style="display: none;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" id="githubLink" target="_blank" style="display: none;">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" id="portfolioLink" target="_blank" style="display: none;">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <button class="btn-primary-custom" onclick="editProfile()" id="editBtn" style="display: none;">
+                    <i class="fas fa-edit me-2"></i>Edit Profile
+                </button>
+                <button class="btn-primary-custom">
+                    <i class="fas fa-paper-plane me-2"></i>Hire Me
+                </button>
+                <button class="btn-secondary-custom">
+                    <i class="fas fa-download me-2"></i>Resume
+                </button>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-user"></i>
+                About
+            </h2>
+            <p id="bio" style="color: #6b7280; line-height: 1.8; font-size: 1rem;">
+                Loading profile information...
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-code"></i>
+                Expertise
+            </h2>
+            <div class="skills-grid" id="skillsContainer">
+                <p style="color: #6b7280;">Loading skills...</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                Education
+            </h2>
+            <div class="education-card">
+                <div class="education-header">
+                    <div class="education-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div>
+                        <h3 id="collegeName" style="font-weight: 700; font-size: 1.5rem; margin-bottom: 0.25rem;">Loading...</h3>
+                        <p id="degree" style="color: #6b7280; font-size: 1rem; margin-bottom: 0;">Loading...</p>
+                        <p id="graduationYear" style="color: #9ca3af; font-size: 0.875rem;">Class of ----</p>
+                    </div>
+                </div>
+                <div class="cgpa-badge">
+                    <i class="fas fa-star"></i>
+                    <span>CGPA: <span id="cgpa">--</span>/10</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="experienceSection">
+            <h2 class="section-title">
+                <i class="fas fa-briefcase"></i>
+                Work Experience
+            </h2>
+            <div id="experienceContainer">
+                <p style="color: #6b7280;">Loading experience...</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="projectsSection">
+            <h2 class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                Portfolio
+            </h2>
+            <div id="projectsContainer">
+                <p style="color: #6b7280;">Loading projects...</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="certificationsSection">
+            <h2 class="section-title">
+                <i class="fas fa-certificate"></i>
+                Certifications
+            </h2>
+            <div class="certification-grid" id="certificationsContainer">
+                <p style="color: #6b7280;">Loading certifications...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function loadStudentProfile() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('id');
+
+        if (!studentId) {
+            console.error('No student ID provided');
+            document.getElementById('studentName').textContent = 'Student Not Found';
+            document.getElementById('studentRole').textContent = 'Invalid Profile ID';
+            return;
+        }
+
+        try {
+            const myProfileResponse = await fetch('/hire/api/my-profile');
+            const myProfile = await myProfileResponse.json();
+            
+            const response = await fetch(`/hire/api/student/${studentId}`);
+            const student = await response.json();
+
+            if (response.ok) {
+                populateProfile(student);
+                
+                if (myProfile.id && myProfile.id == studentId) {
+                    document.getElementById('editBtn').style.display = 'inline-flex';
+                }
+            } else {
+                document.getElementById('studentName').textContent = 'Profile Not Found';
+                document.getElementById('studentRole').textContent = 'This profile does not exist';
+            }
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            document.getElementById('studentName').textContent = 'Error Loading Profile';
+            document.getElementById('studentRole').textContent = 'Please try again later';
+        }
+    }
+
+    function populateProfile(student) {
+        document.getElementById('studentName').textContent = student.fullName || 'Student Name';
+        document.getElementById('studentRole').textContent = student.role1 || 'Student';
+        document.getElementById('location').textContent = student.location || 'Location not specified';
+        document.getElementById('email').textContent = student.email || 'Email not provided';
+        document.getElementById('phone').textContent = student.phone || 'Phone not provided';
+        document.getElementById('availability').textContent = student.availability || 'Not specified';
+
+        if (student.profileImage) {
+            document.getElementById('profileAvatar').src = student.profileImage;
+        }
+
+        const linkedinLink = document.getElementById('linkedinLink');
+        const githubLink = document.getElementById('githubLink');
+        const portfolioLink = document.getElementById('portfolioLink');
+        
+        if (student.linkedin) {
+            linkedinLink.href = student.linkedin;
+            linkedinLink.style.display = 'flex';
+        } else {
+            linkedinLink.style.display = 'none';
+        }
+        
+        if (student.github) {
+            githubLink.href = student.github;
+            githubLink.style.display = 'flex';
+        } else {
+            githubLink.style.display = 'none';
+        }
+        
+        if (student.portfolio) {
+            portfolioLink.href = student.portfolio;
+            portfolioLink.style.display = 'flex';
+        } else {
+            portfolioLink.style.display = 'none';
+        }
+
+        if (student.bio) {
+            document.getElementById('bio').textContent = student.bio;
+        } else {
+            document.getElementById('bio').textContent = 'No bio provided yet.';
+        }
+
+        if (student.skills && student.skills.length > 0) {
+            const skillsHTML = student.skills.map(skill => 
+                `<span class="skill-badge">${skill}</span>`
+            ).join('');
+            document.getElementById('skillsContainer').innerHTML = skillsHTML;
+        } else {
+            document.getElementById('skillsContainer').innerHTML = '<p style="color: #6b7280;">No skills added yet.</p>';
+        }
+
+        document.getElementById('collegeName').textContent = student.college || 'College Name';
+        document.getElementById('degree').textContent = `${student.degree || 'Degree'} in ${student.major || 'Major'}`;
+        document.getElementById('graduationYear').textContent = `Class of ${student.graduationYear || '----'}`;
+        document.getElementById('cgpa').textContent = student.cgpa || 'N/A';
+
+        if (student.experience) {
+            document.getElementById('experience').textContent = student.experience.length;
+        }
+        if (student.projects) {
+            document.getElementById('projects').textContent = student.projects.length;
+        }
+
+        const experienceSection = document.getElementById('experienceSection');
+        const experienceContainer = document.getElementById('experienceContainer');
+        
+        if (student.experience && student.experience.length > 0) {
+            const expHTML = student.experience.map(exp => `
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <h3 class="item-title">${exp.title}</h3>
+                            <p class="item-company">${exp.company}</p>
+                        </div>
+                        <span class="item-duration">${exp.duration}</span>
+                    </div>
+                    <p class="item-description">${exp.description}</p>
+                    ${exp.location ? `<p style="color: #6b7280; font-size: 0.875rem; margin-top: 0.5rem;"><i class="fas fa-map-marker-alt"></i> ${exp.location}</p>` : ''}
+                </div>
+            `).join('');
+            experienceContainer.innerHTML = expHTML;
+            experienceSection.style.display = 'block';
+        } else {
+            experienceSection.style.display = 'none';
+        }
+
+        const projectsSection = document.getElementById('projectsSection');
+        const projectsContainer = document.getElementById('projectsContainer');
+        
+        if (student.projects && student.projects.length > 0) {
+            const projHTML = student.projects.map(proj => `
+                <div class="project-item">
+                    <div class="item-header">
+                        <div>
+                            <h3 class="item-title">${proj.name}</h3>
+                            ${proj.url ? `<a href="${proj.url}" class="item-company" target="_blank" style="text-decoration: none;">
+                                <i class="fas fa-external-link-alt me-1"></i>View Project
+                            </a>` : ''}
+                        </div>
+                    </div>
+                    <p class="item-description">${proj.description}</p>
+                    ${proj.technologies ? `<div class="tech-tags">
+                        ${proj.technologies.split(',').map(tech => 
+                            `<span class="tech-tag">${tech.trim()}</span>`
+                        ).join('')}
+                    </div>` : ''}
+                </div>
+            `).join('');
+            projectsContainer.innerHTML = projHTML;
+            projectsSection.style.display = 'block';
+        } else {
+            projectsSection.style.display = 'none';
+        }
+
+        const certificationsSection = document.getElementById('certificationsSection');
+        const certificationsContainer = document.getElementById('certificationsContainer');
+        
+        if (student.certifications && student.certifications.length > 0) {
+            const certHTML = student.certifications.map(cert => `
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4 style="font-weight: 700; margin-bottom: 0.5rem;">${cert.name}</h4>
+                    <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 0.25rem;">${cert.organization}</p>
+                    <p style="color: #9ca3af; font-size: 0.75rem;">${cert.year}</p>
+                </div>
+            `).join('');
+            certificationsContainer.innerHTML = certHTML;
+            certificationsSection.style.display = 'block';
+        } else {
+            certificationsSection.style.display = 'none';
+        }
+    }
+
+    function editProfile() {
+        window.location.href = '/hire/profile-form';
+    }
+
+    loadStudentProfile();
+</script>
+</body>
+</html>

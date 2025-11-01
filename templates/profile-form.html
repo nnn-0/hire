@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Profile - StudentSmart</title>
+    <link rel="icon" href="https://i.ibb.co/1YBpx2KS/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --accent: #FD79A8;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-box i {
+            color: white;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .progress-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+            background: #e5e7eb;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-section {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+        }
+
+        .preview-section {
+            flex: 0 0 450px;
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.125rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-control {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+            outline: none;
+        }
+
+        .file-upload-box {
+            border: 2px dashed #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-box:hover {
+            border-color: var(--primary);
+            background: rgba(108, 92, 231, 0.02);
+        }
+
+        .skill-input-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            min-height: 40px;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0;
+            font-size: 1rem;
+        }
+
+        .btn-add {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .dynamic-item {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #fee;
+            color: #ef4444;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Preview Card */
+        .preview-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .preview-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 4px solid rgba(108, 92, 231, 0.1);
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .preview-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-role {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .preview-section {
+            margin-bottom: 2rem;
+        }
+
+        .preview-section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .info-row i {
+            width: 20px;
+            color: var(--primary);
+        }
+
+        @media (max-width: 1200px) {
+            .preview-section {
+                display: none;
+            }
+            
+            .form-section {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 1rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .progress-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="logo-container">
+                    <div class="logo-box">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="brand-name">Complete Your Profile</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="d-flex justify-content-between mb-2">
+                        <small class="text-muted">Profile Completion</small>
+                        <small class="text-muted"><span id="progress-percent">0</span>%</small>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-sm btn-outline-secondary" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <form id="profile-form">
+                <!-- Personal Information -->
+                <div class="section-title">
+                    <i class="fas fa-user"></i>
+                    Personal Information
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Location <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="location" placeholder="City, State" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">LinkedIn URL</label>
+                            <input type="url" class="form-control" id="linkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">GitHub URL</label>
+                            <input type="url" class="form-control" id="github" placeholder="https://github.com/...">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Portfolio URL</label>
+                            <input type="url" class="form-control" id="portfolio" placeholder="https://...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Profile Picture</label>
+                    <div class="file-upload-box" id="uploadBox">
+                        <i class="fas fa-cloud-upload-alt fa-2x mb-2" style="color: var(--primary);"></i>
+                        <p class="mb-0">Click to upload profile picture</p>
+                        <small class="text-muted">JPG, PNG (Max 2MB)</small>
+                    </div>
+                    <input type="file" id="profileImage" accept="image/*" style="display: none;">
+                </div>
+
+                <!-- Education -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-graduation-cap"></i>
+                    Education
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">College/University <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="college" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Degree <span class="required">*</span></label>
+                            <select class="form-control" id="degree" required>
+                                <option value="">Select Degree</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="B.E">B.E</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="MCA">MCA</option>
+                                <option value="MBA">MBA</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Major/Specialization <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="major" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Graduation Year <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="graduationYear" min="2020" max="2030" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">CGPA <span class="required">*</span></label>
+                            <input type="number" class="form-control" id="cgpa" step="0.01" min="0" max="10" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role Preferences -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-briefcase"></i>
+                    Role Preferences
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Preference 1 <span class="required">*</span></label>
+                            <select class="form-control" id="preference1" required>
+                                <option value="">Select Role</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                <option value="Mobile App Developer">Mobile App Developer</option>
+                                <option value="Product Manager">Product Manager</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Content Writer">Content Writer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Preference 2</label>
+                            <select class="form-control" id="preference2">
+                                <option value="">Select Role</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                <option value="Mobile App Developer">Mobile App Developer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Preference 3</label>
+                            <select class="form-control" id="preference3">
+                                <option value="">Select Role</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Availability <span class="required">*</span></label>
+                            <select class="form-control" id="availability" required>
+                                <option value="">Select Availability</option>
+                                <option value="Immediate">Immediate</option>
+                                <option value="Within 2 weeks">Within 2 weeks</option>
+                                <option value="Within 1 month">Within 1 month</option>
+                                <option value="After graduation">After graduation</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Expected Stipend (₹/month)</label>
+                            <input type="text" class="form-control" id="expectedStipend" placeholder="e.g., 15000-25000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-code"></i>
+                    Skills & Technologies
+                </div>
+
+                <div class="skill-input-container">
+                    <input type="text" class="form-control" id="skillInput" placeholder="Enter a skill">
+                    <button type="button" class="btn-add" id="addSkillBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="skills-display" id="skillsDisplay">
+                    <small class="text-muted">No skills added yet</small>
+                </div>
+
+                <!-- Bio -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-info-circle"></i>
+                    Professional Summary
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">About Yourself <span class="required">*</span></label>
+                    <textarea class="form-control" id="bio" rows="5" placeholder="Write a brief professional summary about yourself..." required></textarea>
+                    <small class="text-muted">Write at least 100 characters</small>
+                </div>
+
+                <!-- Experience -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-briefcase"></i>
+                    Experience
+                </div>
+                <div id="experienceContainer"></div>
+                <button type="button" class="btn btn-outline-primary" id="addExperienceBtn">
+                    <i class="fas fa-plus me-2"></i>Add Experience
+                </button>
+
+                <!-- Projects -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-project-diagram"></i>
+                    Projects
+                </div>
+                <div id="projectsContainer"></div>
+                <button type="button" class="btn btn-outline-primary" id="addProjectBtn">
+                    <i class="fas fa-plus me-2"></i>Add Project
+                </button>
+
+                <!-- Certifications -->
+                <div class="section-title mt-5">
+                    <i class="fas fa-certificate"></i>
+                    Certifications
+                </div>
+                <div id="certificationsContainer"></div>
+                <button type="button" class="btn btn-outline-primary" id="addCertificationBtn">
+                    <i class="fas fa-plus me-2"></i>Add Certification
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check-circle me-2"></i>Submit Profile
+                </button>
+            </form>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div class="preview-card">
+                <div class="preview-header">
+                    <div class="preview-avatar" id="previewAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="preview-name" id="previewName">Your Name</div>
+                    <div class="preview-role" id="previewRole">Your Role</div>
+                </div>
+
+                <div class="preview-section">
+                    <div class="preview-section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Contact Information
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-envelope"></i>
+                        <span id="previewEmail">your@email.com</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-phone"></i>
+                        <span id="previewPhone">Your phone number</span>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="previewLocation">Your location</span>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <div class="preview-section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Education
+                    </div>
+                    <div class="info-row">
+                        <strong id="previewCollege">College Name</strong>
+                    </div>
+                    <div class="info-row" style="margin-left: 20px;">
+                        <span id="previewDegree">Degree</span>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <div class="preview-section-title">
+                        <i class="fas fa-code"></i>
+                        Skills
+                    </div>
+                    <div class="skills-display" id="previewSkills">
+                        <small class="text-muted">No skills added yet</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let skills = [];
+        let profileImageUrl = '';
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            window.location.href = '/hire/logout';
+        });
+
+        // Update preview
+        function updatePreview() {
+            document.getElementById('previewName').textContent = document.getElementById('fullName').value || 'Your Name';
+            document.getElementById('previewRole').textContent = document.getElementById('preference1').value || 'Your Role';
+            document.getElementById('previewEmail').textContent = document.getElementById('email').value || 'your@email.com';
+            document.getElementById('previewPhone').textContent = document.getElementById('phone').value || 'Your phone number';
+            document.getElementById('previewLocation').textContent = document.getElementById('location').value || 'Your location';
+            document.getElementById('previewCollege').textContent = document.getElementById('college').value || 'College Name';
+            
+            const degree = document.getElementById('degree').value;
+            const major = document.getElementById('major').value;
+            document.getElementById('previewDegree').textContent = degree ? `${degree} in ${major}` : 'Degree';
+            
+            calculateProgress();
+        }
+
+        // Add event listeners to all inputs
+        ['fullName', 'email', 'phone', 'location', 'linkedin', 'github', 'portfolio', 
+         'college', 'degree', 'major', 'graduationYear', 'cgpa', 
+         'preference1', 'preference2', 'preference3', 'availability', 'expectedStipend', 'bio'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', updatePreview);
+                element.addEventListener('change', updatePreview);
+            }
+        });
+
+        // Image upload
+        document.getElementById('uploadBox').addEventListener('click', function() {
+            document.getElementById('profileImage').click();
+        });
+
+        document.getElementById('profileImage').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImageUrl = e.target.result;
+                    document.getElementById('previewAvatar').innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Skills management
+        document.getElementById('addSkillBtn').addEventListener('click', function() {
+            const skillInput = document.getElementById('skillInput');
+            const skill = skillInput.value.trim();
+            
+            if (skill && !skills.includes(skill)) {
+                skills.push(skill);
+                skillInput.value = '';
+                renderSkills();
+                updatePreview();
+            }
+        });
+
+        document.getElementById('skillInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('addSkillBtn').click();
+            }
+        });
+
+        function renderSkills() {
+            const container = document.getElementById('skillsDisplay');
+            const previewContainer = document.getElementById('previewSkills');
+            
+            if (skills.length === 0) {
+                container.innerHTML = '<small class="text-muted">No skills added yet</small>';
+                previewContainer.innerHTML = '<small class="text-muted">No skills added yet</small>';
+                return;
+            }
+
+            const skillsHTML = skills.map(skill => `
+                <span class="skill-tag">
+                    ${skill}
+                    <button type="button" data-skill="${skill}"><i class="fas fa-times"></i></button>
+                </span>
+            `).join('');
+
+            container.innerHTML = skillsHTML;
+            previewContainer.innerHTML = skillsHTML;
+
+            // Add event listeners to remove buttons
+            container.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const skillToRemove = this.getAttribute('data-skill');
+                    skills = skills.filter(s => s !== skillToRemove);
+                    renderSkills();
+                    updatePreview();
+                });
+            });
+        }
+
+        // Experience management
+        document.getElementById('addExperienceBtn').addEventListener('click', function() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="exp-${id}">
+                    <button type="button" class="remove-btn" data-id="exp-${id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Job Title</label>
+                                <input type="text" class="form-control" placeholder="e.g., Software Intern">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" placeholder="Company Name">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Duration</label>
+                                <input type="text" class="form-control" placeholder="e.g., Jan 2023 - Jun 2023">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" placeholder="City, State">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" placeholder="Describe your responsibilities and achievements"></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('experienceContainer').insertAdjacentHTML('beforeend', html);
+            
+            // Add remove functionality
+            document.querySelector(`#exp-${id} .remove-btn`).addEventListener('click', function() {
+                document.getElementById(`exp-${id}`).remove();
+            });
+        });
+
+        // Projects management
+        document.getElementById('addProjectBtn').addEventListener('click', function() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="proj-${id}">
+                    <button type="button" class="remove-btn" data-id="proj-${id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label class="form-label">Project Name</label>
+                                <input type="text" class="form-control" placeholder="e.g., E-commerce Website">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Project URL</label>
+                                <input type="url" class="form-control" placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Technologies Used</label>
+                        <input type="text" class="form-control" placeholder="e.g., React, Node.js, MongoDB">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" placeholder="Describe your project"></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('projectsContainer').insertAdjacentHTML('beforeend', html);
+            
+            // Add remove functionality
+            document.querySelector(`#proj-${id} .remove-btn`).addEventListener('click', function() {
+                document.getElementById(`proj-${id}`).remove();
+            });
+        });
+
+        // Certifications management
+        document.getElementById('addCertificationBtn').addEventListener('click', function() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="cert-${id}">
+                    <button type="button" class="remove-btn" data-id="cert-${id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label class="form-label">Certification Name</label>
+                                <input type="text" class="form-control" placeholder="e.g., AWS Certified Developer">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Year</label>
+                                <input type="number" class="form-control" placeholder="2024">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Issuing Organization</label>
+                        <input type="text" class="form-control" placeholder="e.g., Amazon Web Services">
+                    </div>
+                </div>
+            `;
+            document.getElementById('certificationsContainer').insertAdjacentHTML('beforeend', html);
+            
+            // Add remove functionality
+            document.querySelector(`#cert-${id} .remove-btn`).addEventListener('click', function() {
+                document.getElementById(`cert-${id}`).remove();
+            });
+        });
+
+        // Calculate progress
+        function calculateProgress() {
+            let completed = 0;
+            const fields = [
+                'fullName', 'email', 'phone', 'location',
+                'college', 'degree', 'major', 'graduationYear', 'cgpa',
+                'preference1', 'availability', 'bio'
+            ];
+
+            fields.forEach(field => {
+                if (document.getElementById(field).value) completed++;
+            });
+
+            if (skills.length > 0) completed++;
+            if (profileImageUrl) completed++;
+
+            const percentage = Math.round((completed / 14) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-percent').textContent = percentage;
+        }
+
+        // Collect experience data
+        function collectExperience() {
+            const experiences = [];
+            document.querySelectorAll('#experienceContainer .dynamic-item').forEach(item => {
+                const inputs = item.querySelectorAll('input, textarea');
+                experiences.push({
+                    title: inputs[0].value,
+                    company: inputs[1].value,
+                    duration: inputs[2].value,
+                    location: inputs[3].value,
+                    description: inputs[4].value
+                });
+            });
+            return experiences;
+        }
+
+        // Collect projects data
+        function collectProjects() {
+            const projects = [];
+            document.querySelectorAll('#projectsContainer .dynamic-item').forEach(item => {
+                const inputs = item.querySelectorAll('input, textarea');
+                projects.push({
+                    name: inputs[0].value,
+                    url: inputs[1].value,
+                    technologies: inputs[2].value,
+                    description: inputs[3].value
+                });
+            });
+            return projects;
+        }
+
+        // Collect certifications data
+        function collectCertifications() {
+            const certifications = [];
+            document.querySelectorAll('#certificationsContainer .dynamic-item').forEach(item => {
+                const inputs = item.querySelectorAll('input');
+                certifications.push({
+                    name: inputs[0].value,
+                    year: inputs[1].value,
+                    organization: inputs[2].value
+                });
+            });
+            return certifications;
+        }
+
+        // Form submission
+        document.getElementById('profile-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validate bio length
+            const bio = document.getElementById('bio').value;
+            if (bio.length < 100) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Bio Too Short',
+                    text: 'Please write at least 100 characters in your bio'
+                });
+                return;
+            }
+
+            // Validate skills
+            if (skills.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Skills Added',
+                    text: 'Please add at least one skill'
+                });
+                return;
+            }
+
+            // Collect all form data
+            const formData = {
+                personalInfo: {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    location: document.getElementById('location').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    github: document.getElementById('github').value,
+                    portfolio: document.getElementById('portfolio').value,
+                    profileImage: profileImageUrl
+                },
+                education: {
+                    college: document.getElementById('college').value,
+                    degree: document.getElementById('degree').value,
+                    major: document.getElementById('major').value,
+                    graduationYear: document.getElementById('graduationYear').value,
+                    cgpa: document.getElementById('cgpa').value
+                },
+                preferences: {
+                    role1: document.getElementById('preference1').value,
+                    role2: document.getElementById('preference2').value,
+                    role3: document.getElementById('preference3').value,
+                    availability: document.getElementById('availability').value,
+                    expectedStipend: document.getElementById('expectedStipend').value
+                },
+                skills: skills,
+                bio: bio,
+                experience: collectExperience(),
+                projects: collectProjects(),
+                certifications: collectCertifications()
+            };
+
+            try {
+                // Show loading
+                Swal.fire({
+                    title: 'Submitting...',
+                    text: 'Please wait while we save your profile',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                const response = await fetch('/hire/api/submit-profile', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Profile Submitted!',
+                        text: 'Your profile has been created successfully',
+                        confirmButtonText: 'View Internships'
+                    }).then(() => {
+                        window.location.href = '/hire/internship-portal';
+                    });
+                } else {
+                    throw new Error(data.message || 'Failed to submit profile');
+                }
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Submission Failed',
+                    text: error.message
+                });
+            }
+        });
+
+        // Initialize
+        updatePreview();
+        
+    </script>
+</body>
+</html>

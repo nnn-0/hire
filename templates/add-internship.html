@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Internship - StudentSmart Admin</title>
+    <link rel="icon" href="https://i.ibb.co/1YBpx2KS/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --accent: #FD79A8;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .skill-input-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add-skill {
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add-skill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .skills-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            background: #f3f4f6;
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #e5e7eb;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="/hire/admin/dashboard" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+            <h1 class="page-title mt-3">Add New Internship</h1>
+            <p class="page-subtitle">Fill in the details to post a new internship opportunity</p>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+            <form id="internshipForm" onsubmit="handleSubmit(event)">
+                <!-- Basic Information -->
+                <div class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    Basic Information
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Job Title <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="title" placeholder="e.g., Full Stack Developer Intern" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Company Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="company" placeholder="Company Name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Location <span class="required">*</span></label>
+                            <select class="form-control" id="location" required>
+                                <option value="">Select Location</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Kolkata">Kolkata</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Duration <span class="required">*</span></label>
+                            <select class="form-control" id="duration" required>
+                                <option value="">Select Duration</option>
+                                <option value="1 month">1 month</option>
+                                <option value="2 months">2 months</option>
+                                <option value="3 months">3 months</option>
+                                <option value="6 months">6 months</option>
+                                <option value="12 months">12 months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Type <span class="required">*</span></label>
+                            <select class="form-control" id="type" required>
+                                <option value="">Select Type</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Full-time">Full-time</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Stipend Range <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="stipend" placeholder="e.g., ₹15,000 - ₹25,000/month" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Category <span class="required">*</span></label>
+                            <select class="form-control" id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Development">Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Business">Business</option>
+                                <option value="Content">Content</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Required -->
+                <div class="section-title mt-4">
+                    <i class="fas fa-code"></i>
+                    Skills Required
+                </div>
+
+                <div class="skill-input-container">
+                    <input type="text" class="form-control" id="skillInput" placeholder="Enter a skill">
+                    <button type="button" class="btn-add-skill" onclick="addSkill()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="skills-display" id="skillsDisplay"></div>
+
+                <!-- Description -->
+                <div class="section-title mt-4">
+                    <i class="fas fa-file-alt"></i>
+                    Job Description
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description <span class="required">*</span></label>
+                    <textarea class="form-control" id="description" placeholder="Describe the internship role and responsibilities..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Requirements</label>
+                    <textarea class="form-control" id="requirements" placeholder="List the requirements and qualifications..."></textarea>
+                </div>
+
+                <!-- Application Link -->
+                <div class="section-title mt-4">
+                    <i class="fas fa-link"></i>
+                    Application Details
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Application Link <span class="required">*</span></label>
+                    <input type="url" class="form-control" id="link" placeholder="https://internshala.com/..." required>
+                    <small class="text-muted">Provide the external link where students can apply</small>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check-circle me-2"></i>Add Internship
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let skills = [];
+
+        function addSkill() {
+            const skillInput = document.getElementById('skillInput');
+            const skill = skillInput.value.trim();
+            
+            if (skill && !skills.includes(skill)) {
+                skills.push(skill);
+                skillInput.value = '';
+                renderSkills();
+            }
+        }
+
+        function removeSkill(skill) {
+            skills = skills.filter(s => s !== skill);
+            renderSkills();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skillsDisplay');
+            
+            if (skills.length === 0) {
+                container.innerHTML = '<small class="text-muted">No skills added yet</small>';
+                return;
+            }
+
+            const skillsHTML = skills.map(skill => `
+                <span class="skill-tag">
+                    ${skill}
+                    <button type="button" onclick="removeSkill('${skill}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </span>
+            `).join('');
+
+            container.innerHTML = skillsHTML;
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            if (skills.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing Skills',
+                    text: 'Please add at least one required skill'
+                });
+                return;
+            }
+
+            const formData = {
+                title: document.getElementById('title').value,
+                company: document.getElementById('company').value,
+                location: document.getElementById('location').value,
+                duration: document.getElementById('duration').value,
+                type: document.getElementById('type').value,
+                stipend: document.getElementById('stipend').value,
+                category: document.getElementById('category').value,
+                skills: skills,
+                description: document.getElementById('description').value,
+                requirements: document.getElementById('requirements').value,
+                link: document.getElementById('link').value
+            };
+
+            try {
+                const response = await fetch('/hire/api/admin/internship', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Internship Added!',
+                        text: 'The internship has been posted successfully',
+                        confirmButtonText: 'Go to Dashboard'
+                    }).then(() => {
+                        window.location.href = '/hire/admin/dashboard';
+                    });
+                } else {
+                    throw new Error(data.message || 'Failed to add internship');
+                }
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error.message
+                });
+            }
+        }
+
+        // Allow Enter key to add skills
+        document.getElementById('skillInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+
+        // Initialize
+        renderSkills();
+    </script>
+</body>
+</html>
